@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="AppsMobiles2._Views.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+        Padding="100"
+        Spacing="25"
+        HorizontalOptions="Fill"
+        VerticalOptions="Start">
+
+            <Grid
+            ColumnDefinitions="*,*"
+            ColumnSpacing="25"
+            HorizontalOptions="Fill">
+
+                <Grid
+                Grid.Column="0"
+                RowDefinitions="Auto,Auto"
+                RowSpacing="15"
+                HorizontalOptions="Fill">
+
+                    <Image
+                    Grid.Row="0"
+                    Source="{Binding Profile}"
+                    HeightRequest="185"
+                    Aspect="AspectFit"
+                    HorizontalOptions="Fill" />
+
+                    <Entry
+                    Grid.Row="1"
+                    Placeholder="Link de imagen"
+                    Text="{Binding Profile}"
+                    HorizontalOptions="Fill"
+                    IsVisible="{Binding IsEditing}" />
+
+                </Grid>
+
+                <Grid
+                Grid.Column="1"
+                RowDefinitions="Auto,Auto,Auto"
+                RowSpacing="15"
+                HorizontalOptions="Fill">
+
+                    <Grid
+                    Grid.RowSpan="3"
+                    RowDefinitions="Auto,Auto,Auto"
+                    RowSpacing="15"
+                    IsVisible="{Binding IsShowing}"
+                    HorizontalOptions="Fill">
+
+                        <Label
+                        Grid.Row="0"
+                        Text="{Binding Name}"
+                        Style="{StaticResource Headline}"
+                        HorizontalOptions="Fill"
+                        LineBreakMode="WordWrap" />
+
+                        <Label
+                        Grid.Row="1"
+                        Text="{Binding Age}"
+                        Style="{StaticResource SubHeadline}"
+                        HorizontalOptions="Fill" />
+
+                        <Label
+                        Grid.Row="2"
+                        Text="{Binding Description}"
+                        Style="{StaticResource SubHeadline}"
+                        HorizontalOptions="Fill"
+                        LineBreakMode="WordWrap" />
+
+                    </Grid>
+
+                    <Grid
+                    Grid.RowSpan="3"
+                    RowDefinitions="Auto,Auto,Auto"
+                    RowSpacing="15"
+                    IsVisible="{Binding IsEditing}"
+                    HorizontalOptions="Fill">
+
+                        <Entry
+                        Grid.Row="0"
+                        Placeholder="Escribe tu Nombre"
+                        Text="{Binding Name}"
+                        HorizontalOptions="Fill" />
+
+                        <Entry
+                        Grid.Row="1"
+                        Placeholder="Escribe tu Edad"
+                        Text="{Binding Age}"
+                        Keyboard="Numeric"
+                        HorizontalOptions="Fill" />
+
+                        <Editor
+                        Grid.Row="2"
+                        Placeholder="Escribe tu descripción"
+                        Text="{Binding Description}"
+                        HorizontalOptions="Fill"
+                        AutoSize="TextChanges" />
+
+                    </Grid>
+
+                </Grid>
+
+            </Grid>
+            
+            <Button
+            Text="Editar"
+            HorizontalOptions="Fill"
+            Command="{Binding StartEditingCommand}"
+            IsVisible="{Binding IsShowing}" />
+
+            <HorizontalStackLayout
+            HorizontalOptions="Fill"
+            Spacing="10"
+            IsVisible="{Binding IsEditing}">
+
+                <Button
+                Text="Aceptar"
+                HorizontalOptions="Fill"
+                Command="{Binding SaveChangesCommand}" />
+
+                <Button
+                Text="Cancelar"
+                HorizontalOptions="Fill"
+                Command="{Binding CancelChangesCommand}" />
+
+            </HorizontalStackLayout>
+
+            <Label
+            Text="{Binding Error}"
+            Style="{StaticResource SubHeadline}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
